@@ -1,0 +1,19 @@
+# Needed with the VPC CNI in "strict" mode: every pod starts default-deny, so
+# CoreDNS itself must be allowed to answer the cluster and to ask the VPC resolver.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-cluster-dns
+  namespace: kube-system
+spec:
+  podSelector: { matchLabels: { k8s-app: kube-dns } }
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{ namespaceSelector: {} }] # any namespace in the cluster
+      ports: [{ protocol: UDP, port: 53 }, { protocol: TCP, port: 53 }]
+  egress:
+    # The Amazon-provided VPC resolver (inside the VPC; resolves endpoint names).
+    - to: [{ ipBlock: { cidr: 169.254.169.253/32 } }, { ipBlock: { cidr: 10.42.0.2/32 } }]
+      ports: [{ protocol: UDP, port: 53 }, { protocol: TCP, port: 53 }]
+    - to: [{ namespaceSelector: {} }] # the Kubernetes API (via kubernetes.default)
+      ports: [{ protocol: TCP, port: 443 }]

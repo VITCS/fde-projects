@@ -1,0 +1,78 @@
+{{- /*
+Two llama.cpp servers from one template:
+  llm-chat  → answers questions   (Qwen2.5 0.5B Instruct)
+  llm-embed → turns text into vectors (bge-small-en-v1.5)
+The model weights arrive as their own OCI image; an init container copies them
+into a scratch volume that the server then reads. No downloads at runtime.
+*/ -}}
+{{- $root := . -}}
+{{- range $role, $m := dict "chat" .Values.llm.chat "embed" .Values.llm.embed }}
+{{- $c := dict "ctx" $root "component" (printf "llm-%s" $role) }}
+{{- $modelImage := ternary $root.Values.images.chatModel $root.Values.images.embedModel (eq $role "chat") }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "ai-stack.name" $c }}
+  labels: {{- include "ai-stack.labels" $c | nindent 4 }}
+spec:
+  selector: {{- include "ai-stack.selectorLabels" $c | nindent 4 }}
+  ports: [{ name: http, port: 8080, targetPort: http }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "ai-stack.name" $c }}
+  labels: {{- include "ai-stack.labels" $c | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {{- include "ai-stack.selectorLabels" $c | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "ai-stack.labels" $c | nindent 8 }}
+    spec:
+      {{- include "ai-stack.podSecurity" (dict "ctx" $root "uid" 1000) | nindent 6 }}
+      initContainers:
+        - name: load-model
+          image: {{ include "ai-stack.image" (dict "ctx" $root "img" $modelImage) }}
+          imagePullPolicy: {{ $root.Values.imagePullPolicy }}
+          command: ["sh", "-c", "cp /models/{{ $m.modelFile }} /work/ && ls -l /work"]
+          {{- include "ai-stack.containerSecurity" $root | nindent 10 }}
+          volumeMounts: [{ name: models, mountPath: /work }]
+      containers:
+        - name: llama-server
+          image: {{ include "ai-stack.image" (dict "ctx" $root "img" $root.Values.images.llamaCpp) }}
+          imagePullPolicy: {{ $root.Values.imagePullPolicy }}
+          args:
+            - --model
+            - /work/{{ $m.modelFile }}
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8080"
+            - --ctx-size
+            - {{ $m.contextSize | quote }}
+            - --threads
+            - {{ $m.threads | quote }}
+            - --offline # belt and braces: llama.cpp itself refuses network fetches
+            - --no-webui # API only; no browser UI to secure
+            {{- range $m.extraArgs }}
+            - {{ . | quote }}
+            {{- end }}
+          ports: [{ name: http, containerPort: 8080 }]
+          # /health returns 503 while the model loads, then 200.
+          startupProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 10
+          resources: {{- toYaml $m.resources | nindent 12 }}
+          {{- include "ai-stack.containerSecurity" $root | nindent 10 }}
+          volumeMounts: [{ name: models, mountPath: /work, readOnly: true }]
+      volumes:
+        - name: models
+          emptyDir: { sizeLimit: 2Gi }
+{{- end }}

@@ -1,0 +1,30 @@
+{
+  "name": "05-mcp-erp-bridge",
+  "version": "1.0.0",
+  "description": "FDE Project 5: a raw JSON-RPC Model Context Protocol server wrapping a 15-year-old on-prem SAP-style SOAP API so AI agents can safely read and write ERP records.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "erp": "tsx legacy-erp/server.ts",
+    "start:stdio": "tsx src/index.ts --stdio",
+    "start:http": "tsx src/index.ts --http",
+    "demo": "tsx client/demo.ts",
+    "bench": "tsx scripts/bench.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "fast-xml-parser": "^5.12.1"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

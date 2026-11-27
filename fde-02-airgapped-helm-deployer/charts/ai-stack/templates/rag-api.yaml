@@ -1,0 +1,48 @@
+{{- $c := dict "ctx" . "component" "rag-api" -}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "ai-stack.name" $c }}
+  labels: {{- include "ai-stack.labels" $c | nindent 4 }}
+spec:
+  selector: {{- include "ai-stack.selectorLabels" $c | nindent 4 }}
+  ports: [{ name: http, port: 80, targetPort: http }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "ai-stack.name" $c }}
+  labels: {{- include "ai-stack.labels" $c | nindent 4 }}
+spec:
+  replicas: {{ .Values.ragApi.replicas }}
+  selector:
+    matchLabels: {{- include "ai-stack.selectorLabels" $c | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "ai-stack.labels" $c | nindent 8 }}
+    spec:
+      {{- include "ai-stack.podSecurity" (dict "ctx" . "uid" 1000) | nindent 6 }}
+      containers:
+        - name: rag-api
+          image: {{ include "ai-stack.image" (dict "ctx" . "img" .Values.images.ragApi) }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          env:
+            - { name: PGHOST, value: {{ include "ai-stack.name" (dict "ctx" . "component" "postgres") }} }
+            - { name: PGDATABASE, value: {{ .Values.postgres.database | quote }} }
+            - { name: PGUSER, value: {{ .Values.postgres.user | quote }} }
+            - name: PGPASSWORD
+              valueFrom: { secretKeyRef: { name: {{ .Release.Name }}-secrets, key: postgres-password } }
+            - { name: QDRANT_URL, value: "http://{{ include "ai-stack.name" (dict "ctx" . "component" "qdrant") }}:6333" }
+            - name: QDRANT_API_KEY
+              valueFrom: { secretKeyRef: { name: {{ .Release.Name }}-secrets, key: qdrant-api-key } }
+            - { name: LLM_URL, value: "http://{{ include "ai-stack.name" (dict "ctx" . "component" "llm-chat") }}:8080" }
+            - { name: EMBED_URL, value: "http://{{ include "ai-stack.name" (dict "ctx" . "component" "llm-embed") }}:8080" }
+          ports: [{ name: http, containerPort: 8000 }]
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+          readinessProbe:
+            httpGet: { path: /readyz, port: http }
+            periodSeconds: 10
+            timeoutSeconds: 5 # it checks four dependencies; the 1s default is too tight
+          resources: {{- toYaml .Values.ragApi.resources | nindent 12 }}
+          {{- include "ai-stack.containerSecurity" . | nindent 10 }}

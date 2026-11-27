@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and adjust. (terraform.tfvars is git-ignored.)
+name                 = "ai-airgap"
+region               = "us-east-1"
+vpc_cidr             = "10.42.0.0/16"
+kubernetes_version   = "1.34"
+node_instance_type   = "m7i.2xlarge"
+node_count           = 2
+admin_principal_arns = ["arn:aws:iam::123456789012:role/AWSReservedSSO_AdministratorAccess_abc123"]

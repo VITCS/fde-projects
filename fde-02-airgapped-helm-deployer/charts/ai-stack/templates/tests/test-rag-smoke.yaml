@@ -1,0 +1,25 @@
+{{- if .Values.tests.enabled }}
+# `helm test` proof #2: store a document, ask about it, and get an answer —
+# embeddings, vector search, database and LLM all running offline.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ .Release.Name }}-test-rag-smoke
+  labels:
+    {{- include "ai-stack.labels" (dict "ctx" . "component" "test-smoke") | nindent 4 }}
+    ai-stack/client: "true" # allowed to call the RAG API by the network policy
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  restartPolicy: Never
+  {{- include "ai-stack.podSecurity" (dict "ctx" . "uid" 1000) | nindent 2 }}
+  containers:
+    - name: smoke
+      image: {{ include "ai-stack.image" (dict "ctx" . "img" .Values.images.ragApi) }}
+      imagePullPolicy: {{ .Values.imagePullPolicy }}
+      command: ["node", "src/selftest.js", "smoke"]
+      env:
+        - { name: RAG_URL, value: "http://{{ include "ai-stack.name" (dict "ctx" . "component" "rag-api") }}" }
+      {{- include "ai-stack.containerSecurity" . | nindent 6 }}
+{{- end }}

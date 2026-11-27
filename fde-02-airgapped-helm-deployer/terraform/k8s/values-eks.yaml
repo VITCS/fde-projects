@@ -1,0 +1,9 @@
+# Extra values for EKS. install.sh adds global.imageRegistry for you.
+global:
+  storageClass: gp3
+llm:
+  chat:
+    threads: 6 # m7i.2xlarge has 8 vCPUs
+    resources:
+      requests: { cpu: "4", memory: 2Gi }
+      limits: { memory: 4Gi }

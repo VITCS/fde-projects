@@ -1,0 +1,74 @@
+# Default settings for the ai-stack chart. Override any of these with
+#   helm install ... -f my-values.yaml   or   --set key=value
+
+global:
+  # The ONLY place images come from. install.sh sets this to your private
+  # registry, e.g. "localhost:5001" (kind demo) or "<acct>.dkr.ecr.<region>.amazonaws.com".
+  imageRegistry: ""
+  imagePullSecrets: []
+  # "" = the cluster's default StorageClass (kind: standard, EKS: gp3/gp2).
+  storageClass: ""
+
+# Every image the chart can ever run. The tags must match airgap.env, and
+# bundle.sh refuses to build a bundle that is missing any image rendered here.
+images:
+  postgres: { repository: ai-stack/postgres, tag: "17.12-alpine3.24" }
+  qdrant: { repository: ai-stack/qdrant, tag: "v1.20.2-unprivileged" }
+  llamaCpp: { repository: ai-stack/llama-cpp, tag: "server-b12767" }
+  ragApi: { repository: ai-stack/rag-api, tag: "1.0.0" }
+  chatModel: { repository: ai-stack/model-chat, tag: "qwen2.5-0.5b-q4km" }
+  embedModel: { repository: ai-stack/model-embed, tag: "bge-small-en-v1.5-q8" }
+# IfNotPresent: never contact a registry when the node already has the image.
+imagePullPolicy: IfNotPresent
+
+postgres:
+  database: rag
+  user: rag
+  storage: 2Gi
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { memory: 512Mi }
+
+qdrant:
+  storage: 2Gi
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { memory: 1Gi }
+
+llm:
+  chat:
+    modelFile: qwen2.5-0.5b-instruct-q4_k_m.gguf
+    contextSize: 2048
+    threads: 2
+    extraArgs: []
+    resources:
+      requests: { cpu: 500m, memory: 1Gi }
+      limits: { memory: 2Gi }
+  embed:
+    modelFile: bge-small-en-v1.5-q8_0.gguf
+    contextSize: 512
+    threads: 2
+    # bge models use the [CLS] token as the sentence embedding.
+    extraArgs: ["--embedding", "--pooling", "cls"]
+    resources:
+      requests: { cpu: 200m, memory: 256Mi }
+      limits: { memory: 512Mi }
+
+ragApi:
+  replicas: 1
+  resources:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits: { memory: 256Mi }
+  # Who may call the RAG API. Pods labelled ai-stack/client=true in this
+  # namespace always may; add namespaces (e.g. your ingress controller) here.
+  allowFromNamespaces: []
+
+networkPolicy:
+  enabled: true
+  # Where cluster DNS lives (kube-system/kube-dns on kind, EKS, most distros).
+  dns:
+    namespace: kube-system
+    podLabels: { k8s-app: kube-dns }
+
+tests:
+  enabled: true

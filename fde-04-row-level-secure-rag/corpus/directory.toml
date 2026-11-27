@@ -1,0 +1,106 @@
+# The company directory: plays the identity provider (Okta / Entra ID) for the demo.
+# `secure-rag directory sync` copies it into the database, like a SCIM job would.
+#
+# Clearance levels: public < internal < confidential < restricted
+# A person sees a document only if ALL of these hold:
+#   1. they (or a group they are in, directly or through other groups) are on its acl,
+#   2. their clearance is at least the document's (and the section's) classification,
+#   3. they are not on its deny list (ethical walls beat everything),
+#   4. the document is not under embargo.
+
+[users.jordan]
+name = "Jordan Lee"
+title = "Junior Software Engineer"
+department = "engineering"
+clearance = "internal"
+
+[users.casey]
+name = "Casey Novak"
+title = "Contract QA Engineer"
+department = "engineering"
+clearance = "internal"
+
+[users.priya]
+name = "Priya Raman"
+title = "HR Business Partner"
+department = "hr"
+clearance = "confidential"
+
+[users.morgan]
+name = "Morgan Ellis"
+title = "Corporate Development Analyst"
+department = "corpdev"
+clearance = "restricted"
+
+[users.riley]
+name = "Riley Okafor"
+title = "Head of Market Research"
+department = "research"
+clearance = "restricted"
+
+[users.avery]
+name = "Avery Brooks"
+title = "General Counsel"
+department = "legal"
+clearance = "restricted"
+
+[users.sam]
+name = "Sam Whitfield"
+title = "Chief Financial Officer"
+department = "finance"
+clearance = "restricted"
+
+[users.drew]
+name = "Drew Castillo"
+title = "Former Engineering Manager"
+department = "engineering"
+clearance = "confidential"
+active = false            # off-boarded last week: must see NOTHING, even with a valid token
+
+# ── groups ──────────────────────────────────────────────────────────────────
+[groups.everyone]
+name = "Everyone (staff and contractors)"
+members = ["group:employees", "group:contractors"]
+
+[groups.employees]
+name = "All employees"
+members = ["user:jordan", "user:priya", "user:morgan", "user:riley", "user:avery", "user:sam", "user:drew"]
+
+[groups.contractors]
+name = "Contractors"
+members = ["user:casey"]
+
+[groups.engineering]
+name = "Engineering"
+members = ["user:jordan", "user:casey", "user:drew"]
+expires_in_days = { "user:casey" = -1 }   # Casey's contract ended yesterday: access must lapse by itself
+
+[groups.hr]
+name = "People team"
+members = ["user:priya"]
+
+[groups.finance]
+name = "Finance"
+members = ["user:sam"]
+
+[groups.legal]
+name = "Legal"
+members = ["user:avery"]
+
+[groups.exec]
+name = "Executive team"
+members = ["user:sam", "user:avery", "user:riley"]
+
+[groups.corpdev]
+name = "Corporate development"
+members = ["user:morgan"]
+
+[groups.research]
+name = "Market research (behind the M&A ethical wall)"
+members = ["user:riley"]
+
+# The deal team. Nested: everyone in corpdev and exec is in it. That is exactly how
+# Riley (exec) would get in by accident, which is why the deal documents deny research.
+[groups.deal-falcon]
+name = "Project Falcon deal team"
+members = ["group:corpdev", "group:exec"]

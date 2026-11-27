@@ -1,0 +1,87 @@
+{{- /*
+Zero-trust networking inside the cluster:
+  1. deny ALL traffic in and out of every pod in this release,
+  2. allow DNS,
+  3. allow exactly the arrows of the architecture diagram, nothing else.
+There is no rule that allows 0.0.0.0/0, so once the CNI has programmed a pod it
+cannot reach the internet even if the VPC were misconfigured.
+CAVEAT we measured: some policy engines (kindnet) leave a NEW pod unrestricted
+for its first moments. That window is why the network layer (no IGW/NAT) must
+exist too, and why EKS runs the VPC CNI in "strict" enforcing mode (eks.tf).
+*/ -}}
+{{- if .Values.networkPolicy.enabled }}
+{{- $inst := .Release.Name -}}
+{{- $sel := dict "app.kubernetes.io/instance" $inst -}}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $inst }}-default-deny
+  labels: {{- include "ai-stack.labels" (dict "ctx" . "component" "network") | nindent 4 }}
+spec:
+  podSelector: { matchLabels: {{ toJson $sel }} }
+  policyTypes: [Ingress, Egress] # no rules listed = nothing allowed
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $inst }}-allow-dns
+  labels: {{- include "ai-stack.labels" (dict "ctx" . "component" "network") | nindent 4 }}
+spec:
+  podSelector: { matchLabels: {{ toJson $sel }} }
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: {{ .Values.networkPolicy.dns.namespace }} } }
+          podSelector: { matchLabels: {{ toJson .Values.networkPolicy.dns.podLabels }} }
+      ports: [{ protocol: UDP, port: 53 }, { protocol: TCP, port: 53 }]
+---
+# The RAG API may talk to its four backends — and only on their service ports.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $inst }}-rag-api
+  labels: {{- include "ai-stack.labels" (dict "ctx" . "component" "network") | nindent 4 }}
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/instance: {{ $inst }}, app.kubernetes.io/component: rag-api } }
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector: { matchLabels: { ai-stack/client: "true" } }
+        {{- range .Values.ragApi.allowFromNamespaces }}
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: {{ . }} } }
+        {{- end }}
+      ports: [{ protocol: TCP, port: 8000 }]
+  egress:
+    {{- range $comp, $port := dict "postgres" 5432 "qdrant" 6333 "llm-chat" 8080 "llm-embed" 8080 }}
+    - to: [{ podSelector: { matchLabels: { app.kubernetes.io/instance: {{ $inst }}, app.kubernetes.io/component: {{ $comp }} } } }]
+      ports: [{ protocol: TCP, port: {{ $port }} }]
+    {{- end }}
+{{- range $comp, $port := dict "postgres" 5432 "qdrant" 6333 "llm-chat" 8080 "llm-embed" 8080 }}
+---
+# {{ $comp }} accepts connections from the RAG API only.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $inst }}-{{ $comp }}
+  labels: {{- include "ai-stack.labels" (dict "ctx" $ "component" "network") | nindent 4 }}
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/instance: {{ $inst }}, app.kubernetes.io/component: {{ $comp }} } }
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{ podSelector: { matchLabels: { app.kubernetes.io/instance: {{ $inst }}, app.kubernetes.io/component: rag-api } } }]
+      ports: [{ protocol: TCP, port: {{ $port }} }]
+{{- end }}
+---
+# Test/client pods (label ai-stack/client=true) may call the RAG API, nothing else.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $inst }}-clients
+  labels: {{- include "ai-stack.labels" (dict "ctx" . "component" "network") | nindent 4 }}
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/instance: {{ $inst }}, ai-stack/client: "true" } }
+  policyTypes: [Egress]
+  egress:
+    - to: [{ podSelector: { matchLabels: { app.kubernetes.io/instance: {{ $inst }}, app.kubernetes.io/component: rag-api } } }]
+      ports: [{ protocol: TCP, port: 8000 }]
+{{- end }}

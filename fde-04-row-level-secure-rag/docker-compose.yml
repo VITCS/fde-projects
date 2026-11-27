@@ -1,0 +1,45 @@
+# One Postgres with pgvector. Everything security-critical (who can see which row)
+# is enforced INSIDE this database, so this is the only service you need for the demo.
+services:
+  db:
+    image: pgvector/pgvector:0.8.3-pg17-trixie   # PostgreSQL 17 + pgvector 0.8.3, pinned
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres-dev-only}
+      POSTGRES_DB: ${PGDATABASE:-secure_rag}
+    ports:
+      - "127.0.0.1:${PGPORT:-55432}:5432"   # loopback only: never expose a dev DB to your Wi-Fi
+    shm_size: 512mb          # Docker's default 64 MB /dev/shm is too small for parallel index builds
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Optional: the API in a container too (`make docker-demo`). Not started by `make db-up`.
+  api:
+    build: .
+    profiles: ["api"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: ${PGDATABASE:-secure_rag}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres-dev-only}
+      RAG_AUTH_PASSWORD: ${RAG_AUTH_PASSWORD:-auth-dev-only}
+      RAG_READER_PASSWORD: ${RAG_READER_PASSWORD:-reader-dev-only}
+      RAG_INGEST_PASSWORD: ${RAG_INGEST_PASSWORD:-ingest-dev-only}
+      RAG_SCIM_PASSWORD: ${RAG_SCIM_PASSWORD:-scim-dev-only}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - apidata:/app/data
+    command: ["secure-rag", "serve", "--host", "0.0.0.0", "--dev"]
+
+volumes:
+  pgdata:
+  apidata:

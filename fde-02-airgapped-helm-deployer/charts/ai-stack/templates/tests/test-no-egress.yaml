@@ -1,0 +1,24 @@
+{{- if .Values.tests.enabled }}
+# `helm test` proof #1: a pod inside the release tries to reach the internet
+# (and the Kubernetes API). Every single attempt must fail.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ .Release.Name }}-test-no-egress
+  labels: {{- include "ai-stack.labels" (dict "ctx" . "component" "test-egress") | nindent 4 }}
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation # keep the pod so you can read its logs
+spec:
+  restartPolicy: Never
+  {{- include "ai-stack.podSecurity" (dict "ctx" . "uid" 1000) | nindent 2 }}
+  containers:
+    - name: egress-check
+      image: {{ include "ai-stack.image" (dict "ctx" . "img" .Values.images.ragApi) }}
+      imagePullPolicy: {{ .Values.imagePullPolicy }}
+      command: ["node", "src/selftest.js", "egress"]
+      env:
+        # Give the CNI's policy engine time to program this new pod (see selftest.js).
+        - { name: EGRESS_TEST_DELAY_SECONDS, value: "5" }
+      {{- include "ai-stack.containerSecurity" . | nindent 6 }}
+{{- end }}

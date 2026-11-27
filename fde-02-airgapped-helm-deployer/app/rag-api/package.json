@@ -1,0 +1,15 @@
+{
+  "name": "rag-api",
+  "version": "1.0.0",
+  "description": "Tiny retrieval-augmented-generation API: Postgres (documents) + Qdrant (vectors) + llama.cpp (LLM). No outbound internet needed.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "license": "MIT"
+}

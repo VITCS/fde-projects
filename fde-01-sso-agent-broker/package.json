@@ -1,0 +1,33 @@
+{
+  "name": "01-sso-agent-broker",
+  "version": "1.0.0",
+  "description": "FDE Project 1 — Enterprise SSO & Agent Delegation Broker: an OIDC/SAML bridge that issues 5-minute, strictly scoped JWTs to AI agents acting on a user's behalf, with automatic revocation.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "setup": "tsx scripts/setup.ts",
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "agent": "tsx src/agent/agent.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.12",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "jose": "^6.2.18",
+    "xml-crypto": "^6.4.0"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "license": "MIT"
+}

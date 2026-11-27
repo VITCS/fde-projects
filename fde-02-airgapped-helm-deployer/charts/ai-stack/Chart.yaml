@@ -1,0 +1,12 @@
+apiVersion: v2
+name: ai-stack
+description: >-
+  A complete private AI stack (Postgres + Qdrant + llama.cpp + RAG API) designed
+  for air-gapped clusters: every image from a private registry, zero public egress.
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+kubeVersion: ">=1.29.0-0"
+keywords: [air-gapped, llm, rag, qdrant, postgres, llama.cpp]
+# No `dependencies:` on purpose. Sub-charts pulled from the internet at install
+# time are exactly what an air gap forbids, and every template here is auditable.

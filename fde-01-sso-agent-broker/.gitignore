@@ -1,0 +1,4 @@
+node_modules/
+# Private keys are generated locally by `npm run setup` — never commit them.
+.keys/
+.env

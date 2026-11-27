@@ -1,0 +1,55 @@
+{{- $c := dict "ctx" . "component" "qdrant" -}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "ai-stack.name" $c }}
+  labels: {{- include "ai-stack.labels" $c | nindent 4 }}
+spec:
+  selector: {{- include "ai-stack.selectorLabels" $c | nindent 4 }}
+  ports: [{ name: http, port: 6333, targetPort: http }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "ai-stack.name" $c }}
+  labels: {{- include "ai-stack.labels" $c | nindent 4 }}
+spec:
+  serviceName: {{ include "ai-stack.name" $c }}
+  replicas: 1
+  selector:
+    matchLabels: {{- include "ai-stack.selectorLabels" $c | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "ai-stack.labels" $c | nindent 8 }}
+    spec:
+      {{- include "ai-stack.podSecurity" (dict "ctx" . "uid" 1000) | nindent 6 }}
+      containers:
+        - name: qdrant
+          # The "-unprivileged" variant is built to run as uid 1000 instead of root.
+          image: {{ include "ai-stack.image" (dict "ctx" . "img" .Values.images.qdrant) }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          env:
+            # Qdrant reports anonymous usage stats by default. In an air gap
+            # that's a blocked connection at best and a compliance finding at worst.
+            - { name: QDRANT__TELEMETRY_DISABLED, value: "true" }
+            - name: QDRANT__SERVICE__API_KEY
+              valueFrom: { secretKeyRef: { name: {{ .Release.Name }}-secrets, key: qdrant-api-key } }
+          ports: [{ name: http, containerPort: 6333 }]
+          readinessProbe:
+            httpGet: { path: /readyz, port: http }
+            periodSeconds: 5
+          resources: {{- toYaml .Values.qdrant.resources | nindent 12 }}
+          {{- include "ai-stack.containerSecurity" . | nindent 10 }}
+          volumeMounts:
+            - { name: data, mountPath: /qdrant/storage }
+            - { name: snapshots, mountPath: /qdrant/snapshots }
+      volumes:
+        - { name: snapshots, emptyDir: {} }
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        {{- with .Values.global.storageClass }}
+        storageClassName: {{ . }}
+        {{- end }}
+        resources: { requests: { storage: {{ .Values.qdrant.storage }} } }

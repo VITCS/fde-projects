@@ -1,0 +1,9 @@
+# Big, generated, or secret — never commit.
+dist/
+.cache/
+app/rag-api/node_modules/
+terraform/.terraform/
+terraform/*.tfstate*
+terraform/terraform.tfvars
+terraform/.terraform.lock.hcl.bak
+.DS_Store

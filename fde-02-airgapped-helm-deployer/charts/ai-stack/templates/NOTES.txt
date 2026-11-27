@@ -1,0 +1,15 @@
+🛡️  ai-stack is installing into namespace "{{ .Release.Namespace }}".
+Every image comes from: {{ .Values.global.imageRegistry | default "(no registry set!)" }}
+
+1. Watch it come up (the LLM takes a minute to load its model):
+     kubectl -n {{ .Release.Namespace }} get pods -w
+
+2. Prove there is zero public egress and that RAG works offline:
+     helm test {{ .Release.Name }} -n {{ .Release.Namespace }} --logs
+
+3. Talk to it from your machine:
+     kubectl -n {{ .Release.Namespace }} port-forward svc/{{ .Release.Name }}-rag-api 8000:80
+     curl -s localhost:8000/documents -H 'content-type: application/json' \
+       -d '{"text":"Our SOC 2 audit window opens on 1 March.","source":"handbook"}'
+     curl -s localhost:8000/ask -H 'content-type: application/json' \
+       -d '{"question":"When does the SOC 2 audit window open?"}'

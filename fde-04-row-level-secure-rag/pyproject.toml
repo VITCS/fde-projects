@@ -1,0 +1,33 @@
+[project]
+name = "secure-rag"
+version = "0.1.0"
+description = "FDE Project 4: a retrieval pipeline that enforces document-level RBAC inside PostgreSQL, so a junior employee's query physically cannot retrieve executive M&A chunks."
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+    "fastembed>=0.9.1",
+    "httpx>=0.28.1",
+    "numpy>=2.5.5",
+    "pgvector>=0.5.1",
+    "psycopg-pool>=3.3.3",
+    "psycopg[binary]>=3.3.9",
+    "pyjwt[crypto]>=2.15.1",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.scripts]
+secure-rag = "secure_rag.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

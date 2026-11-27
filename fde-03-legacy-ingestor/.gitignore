@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# generated: sample archive, vector store, state, reports, model cache
+data/
