@@ -12,6 +12,7 @@ each one is self-contained, with its own README, setup and tests.
 | 04 | [Row-Level Secure RAG Engine](fde-04-row-level-secure-rag) | You prevent internal data leaks at the retrieval layer | Python, PostgreSQL RLS, pgvector |
 | 05 | [Raw MCP-to-ERP Bridge](fde-05-mcp-erp-bridge) | You give AI standardized hands on the customer's systems of record | TypeScript, MCP, JSON-RPC, SOAP |
 | 06 | [Deterministic PII Unmasking Proxy](fde-06-pii-unmasking-proxy) | You satisfy strict compliance teams without breaking the model's reasoning | Python, AES-GCM, HMAC tokens, streaming |
+| 07 | [Async Temporal Approval Gate](fde-07-approval-gate) | You build legally accountable, crash-resilient autonomous systems | Python, Temporal, Slack, FastAPI |
 
 Projects 07–12 are on the way.
 
