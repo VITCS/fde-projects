@@ -1,0 +1,79 @@
+{
+  "_note": "EXAMPLE price book. Replace with your contract's rates. USD per 1M tokens unless stated. Each model can have several entries with an effective date; the one in force at the event time applies.",
+  "models": [
+    {
+      "model": "frontier-large",
+      "provider": "provider-a",
+      "effective": "2026-01-01",
+      "input": "3.00",
+      "output": "15.00",
+      "cached_input": "0.30",
+      "cache_write": "3.75",
+      "batch_discount": "0.50"
+    },
+    {
+      "model": "frontier-large",
+      "provider": "provider-a",
+      "effective": "2026-05-15",
+      "input": "3.00",
+      "output": "12.00",
+      "cached_input": "0.30",
+      "cache_write": "3.75",
+      "batch_discount": "0.50"
+    },
+    {
+      "model": "frontier-small",
+      "provider": "provider-a",
+      "effective": "2026-01-01",
+      "input": "0.80",
+      "output": "4.00",
+      "cached_input": "0.08",
+      "cache_write": "1.00",
+      "batch_discount": "0.50"
+    },
+    {
+      "model": "embed-small",
+      "provider": "provider-b",
+      "effective": "2026-01-01",
+      "input": "0.02",
+      "output": "0",
+      "cached_input": "0",
+      "cache_write": "0",
+      "batch_discount": "0"
+    },
+    {
+      "model": "local-8b",
+      "provider": "on-prem",
+      "effective": "2026-01-01",
+      "input": "0",
+      "output": "0",
+      "cached_input": "0",
+      "cache_write": "0",
+      "batch_discount": "0"
+    }
+  ],
+  "api": {
+    "ocr.page": "0.0015",
+    "search.query": "0.005",
+    "speech.minute": "0.006"
+  },
+  "shared_monthly": {
+    "gpu-node-l4": {
+      "usd": "1650.00",
+      "allocate_by": "local-8b tokens"
+    },
+    "vector-db": {
+      "usd": "420.00",
+      "allocate_by": "embed-small tokens"
+    }
+  },
+  "seats": {
+    "usd_per_user_month": "45.00",
+    "_note": "per-person licence, pro-rated by the days the person's team has the tool"
+  },
+  "platform_monthly": {
+    "usd": "12000.00",
+    "from": "2026-03-01",
+    "_note": "vendor platform fee + internal run cost (support, evaluation, the FDE's time), shared by seat-days"
+  }
+}

@@ -1,0 +1,44 @@
+# OpenTelemetry Collector between the customer's AI apps and the FinOps service.
+# Apps export OTLP to the collector as they already do; the collector forwards only the
+# LLM spans, strips anything that could carry content, and adds the attribution the
+# apps forgot.
+receivers:
+  otlp:
+    protocols:
+      grpc: { endpoint: 0.0.0.0:4317 }
+      http: { endpoint: 0.0.0.0:4318 }
+
+processors:
+  # Keep only GenAI spans: we need token counts, not every HTTP or DB span.
+  filter/genai:
+    error_mode: ignore
+    traces:
+      span:
+        - 'attributes["gen_ai.usage.input_tokens"] == nil'
+  # Never forward prompts or completions, even if an SDK records them.
+  attributes/strip-content:
+    actions:
+      - { key: gen_ai.prompt, action: delete }
+      - { key: gen_ai.completion, action: delete }
+      - { key: gen_ai.input.messages, action: delete }
+      - { key: gen_ai.output.messages, action: delete }
+  # Batch jobs often run without a user: tag them so they're attributable to a team.
+  attributes/batch-owner:
+    include: { match_type: strict, services: ["claims-nightly-summaries"] }
+    actions:
+      - { key: user.id, value: "svc-claims-batch", action: insert }
+  batch: {}
+
+exporters:
+  otlphttp/finops:
+    endpoint: https://finops.internal.example.com      # → POST /v1/traces
+    encoding: json
+    headers: { authorization: "Bearer ${env:FINOPS_INGEST_TOKEN}" }
+    retry_on_failure: { enabled: true }                # retries are safe: span ids are deduplicated
+
+service:
+  pipelines:
+    traces/finops:
+      receivers: [otlp]
+      processors: [filter/genai, attributes/strip-content, attributes/batch-owner, batch]
+      exporters: [otlphttp/finops]

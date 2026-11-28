@@ -1,0 +1,29 @@
+[project]
+name = "finops-roi"
+version = "0.1.0"
+description = "FDE Project 9: a telemetry pipeline that attributes exact AI spend and measured time saved to each customer department, and proves ROI with a difference-in-differences estimate."
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+    "pydantic>=2.14.4",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[project.scripts]
+finops-roi = "finops_roi.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]

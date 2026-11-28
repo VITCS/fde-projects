@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI ROI · Northwind Mutual</title><style>
+:root{--ink:#1d1b18;--muted:#6f685f;--line:#ddd2c3;--paper:#f7f2ea;--card:#fffdf9;--good:#3f8f4e;--bad:#c4552c;--warn:#b98a1c;
+--cost:#c9b6ea;--value:#95c072;--ci:#3b362f}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--paper);color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 60px}h1{font-size:26px;margin:0}h2{font-size:18px;margin:34px 0 10px}
+.sub{color:var(--muted);margin:4px 0 0}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.kpi,.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:24px;font-family:ui-monospace,Menlo,monospace}.kpi span{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+.kpi small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;border:1.5px solid currentColor}
+.good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#faf5ee}
+.note{color:var(--muted);font-size:13px}.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+svg text{font:11px ui-sans-serif,system-ui,sans-serif;fill:var(--muted)}
+@media print{body{background:#fff}.card,.kpi,table{break-inside:avoid}}
+</style></head><body><div class="wrap">
+<h1>AI value report · Northwind Mutual</h1>
+<p class="sub">2026-01 to 2026-06 · every cost attributed to a department · time saved measured in your own systems, against teams without the tool</p>
+<div class="kpis">
+<div class="kpi"><span>Total AI cost</span><b>$75,185</b><small>tokens, APIs, infrastructure, licences, platform</small></div>
+<div class="kpi"><span>Measured value</span><b>$367,294</b><small>95% CI $262,419 – $477,410</small></div>
+<div class="kpi"><span>Return on investment</span><b class="good">+389%</b><small>95% CI +249% to +535%</small></div>
+<div class="kpi"><span>Hours given back</span><b>5,175</b><small>≈ 37.0 person-months</small></div>
+</div>
+
+<h2>By department</h2><div class="grid"><div class="card"><div class="row"><b>Legal</b><span class="badge good">Pays for itself</span></div>
+<svg viewBox="0 0 300 56" width="100%" role="img" aria-label="cost $6,666, value $95,032">
+<rect x="8" y="6" width="14.2" height="16" rx="4" fill="var(--cost)"/>
+<rect x="8" y="30" width="202.7" height="16" rx="4" fill="var(--value)"/>
+<line x1="135.6" x2="292.0" y1="38" y2="38" stroke="var(--ci)" stroke-width="1.6"/>
+<line x1="135.6" x2="135.6" y1="33" y2="43" stroke="var(--ci)" stroke-width="1.6"/>
+<line x1="292.0" x2="292.0" y1="33" y2="43" stroke="var(--ci)" stroke-width="1.6"/>
+</svg>
+<div class="row note"><span>■ cost $6,666</span><span>■ value $95,032 <span class="mono">[$59,815–$133,164]</span></span></div>
+<p style="margin:8px 0 0"><b>First-pass contract review</b>: 74.6 min per contract, vs 94.0 min without the tool
+(<b>-20.6%</b>, 95% CI -26.7% to -14.1%)</p>
+<p class="note" style="margin:4px 0 0">679 hours saved · ≈1.3 FTE freed last month · ROI +1326% [+797%, +1898%] · 3 teams with the tool vs 2 without</p></div><div class="card"><div class="row"><b>Customer Support</b><span class="badge good">Pays for itself</span></div>
+<svg viewBox="0 0 300 56" width="100%" role="img" aria-label="cost $16,707, value $96,787">
+<rect x="8" y="6" width="35.6" height="16" rx="4" fill="var(--cost)"/>
+<rect x="8" y="30" width="206.4" height="16" rx="4" fill="var(--value)"/>
+<line x1="194.2" x2="235.0" y1="38" y2="38" stroke="var(--ci)" stroke-width="1.6"/>
+<line x1="194.2" x2="194.2" y1="33" y2="43" stroke="var(--ci)" stroke-width="1.6"/>
+<line x1="235.0" x2="235.0" y1="33" y2="43" stroke="var(--ci)" stroke-width="1.6"/>
+</svg>
+<div class="row note"><span>■ cost $16,707</span><span>■ value $96,787 <span class="mono">[$87,311–$106,436]</span></span></div>
+<p style="margin:8px 0 0"><b>Average handle time</b>: 11.0 min per ticket, vs 13.5 min without the tool
+(<b>-18.4%</b>, 95% CI -19.8% to -16.9%)</p>
+<p class="note" style="margin:4px 0 0">2,016 hours saved · ≈4.2 FTE freed last month · ROI +479% [+423%, +537%] · 6 teams with the tool vs 2 without</p></div><div class="card"><div class="row"><b>Claims</b><span class="badge good">Pays for itself</span></div>
+<svg viewBox="0 0 300 56" width="100%" role="img" aria-label="cost $12,763, value $69,014">
+<rect x="8" y="6" width="27.2" height="16" rx="4" fill="var(--cost)"/>
+<rect x="8" y="30" width="147.2" height="16" rx="4" fill="var(--value)"/>
+<line x1="121.2" x2="190.3" y1="38" y2="38" stroke="var(--ci)" stroke-width="1.6"/>
+<line x1="121.2" x2="121.2" y1="33" y2="43" stroke="var(--ci)" stroke-width="1.6"/>
+<line x1="190.3" x2="190.3" y1="33" y2="43" stroke="var(--ci)" stroke-width="1.6"/>
+</svg>
+<div class="row note"><span>■ cost $12,763</span><span>■ value $69,014 <span class="mono">[$53,056–$85,460]</span></span></div>
+<p style="margin:8px 0 0"><b>Claim processing time</b>: 35.1 min per claim, vs 40.3 min without the tool
+(<b>-12.9%</b>, 95% CI -15.4% to -10.2%)</p>
+<p class="note" style="margin:4px 0 0">1,113 hours saved · ≈2.1 FTE freed last month · ROI +441% [+316%, +570%] · 4 teams with the tool vs 2 without</p></div><div class="card"><div class="row"><b>Finance Operations</b><span class="badge good">Pays for itself</span></div>
+<svg viewBox="0 0 300 56" width="100%" role="img" aria-label="cost $17,778, value $53,959">
+<rect x="8" y="6" width="37.9" height="16" rx="4" fill="var(--cost)"/>
+<rect x="8" y="30" width="115.1" height="16" rx="4" fill="var(--value)"/>
+<line x1="98.5" x2="148.4" y1="38" y2="38" stroke="var(--ci)" stroke-width="1.6"/>
+<line x1="98.5" x2="98.5" y1="33" y2="43" stroke="var(--ci)" stroke-width="1.6"/>
+<line x1="148.4" x2="148.4" y1="33" y2="43" stroke="var(--ci)" stroke-width="1.6"/>
+</svg>
+<div class="row note"><span>■ cost $17,778</span><span>■ value $53,959 <span class="mono">[$42,420–$65,820]</span></span></div>
+<p style="margin:8px 0 0"><b>Exception handling time</b>: 16.4 min per invoice exception, vs 18.8 min without the tool
+(<b>-12.7%</b>, 95% CI -15.0% to -10.2%)</p>
+<p class="note" style="margin:4px 0 0">771 hours saved · ≈1.5 FTE freed last month · ROI +204% [+139%, +270%] · 4 teams with the tool vs 2 without</p></div><div class="card"><div class="row"><b>Underwriting</b><span class="badge good">Pays for itself</span></div>
+<svg viewBox="0 0 300 56" width="100%" role="img" aria-label="cost $10,532, value $44,229">
+<rect x="8" y="6" width="22.5" height="16" rx="4" fill="var(--cost)"/>
+<rect x="8" y="30" width="94.3" height="16" rx="4" fill="var(--value)"/>
+<line x1="57.3" x2="149.4" y1="38" y2="38" stroke="var(--ci)" stroke-width="1.6"/>
+<line x1="57.3" x2="57.3" y1="33" y2="43" stroke="var(--ci)" stroke-width="1.6"/>
+<line x1="149.4" x2="149.4" y1="33" y2="43" stroke="var(--ci)" stroke-width="1.6"/>
+</svg>
+<div class="row note"><span>■ cost $10,532</span><span>■ value $44,229 <span class="mono">[$23,097–$66,296]</span></span></div>
+<p style="margin:8px 0 0"><b>Submission review time</b>: 47.6 min per submission, vs 52.2 min without the tool
+(<b>-8.9%</b>, 95% CI -12.7% to -4.8%)</p>
+<p class="note" style="margin:4px 0 0">520 hours saved · ≈1.0 FTE freed last month · ROI +320% [+119%, +529%] · 3 teams with the tool vs 2 without</p></div><div class="card"><div class="row"><b>Engineering</b><span class="badge warn">Not proven yet</span></div>
+<svg viewBox="0 0 300 56" width="100%" role="img" aria-label="cost $10,634, value $8,273">
+<rect x="8" y="6" width="22.7" height="16" rx="4" fill="var(--cost)"/>
+<rect x="8" y="30" width="17.6" height="16" rx="4" fill="var(--value)"/>
+<line x1="1.0" x2="51.2" y1="38" y2="38" stroke="var(--ci)" stroke-width="1.6"/>
+<line x1="1.0" x2="1.0" y1="33" y2="43" stroke="var(--ci)" stroke-width="1.6"/>
+<line x1="51.2" x2="51.2" y1="33" y2="43" stroke="var(--ci)" stroke-width="1.6"/>
+</svg>
+<div class="row note"><span>■ cost $10,634</span><span>■ value $8,273 <span class="mono">[$-3,280–$20,234]</span></span></div>
+<p style="margin:8px 0 0"><b>Review time per PR</b>: 34.0 min per pull request, vs 34.8 min without the tool
+(<b>-2.4%</b>, 95% CI -5.8% to +1.0%)</p>
+<p class="note" style="margin:4px 0 0">75 hours saved · ≈0.1 FTE freed last month · ROI -22% [-131%, +90%] · 3 teams with the tool vs 2 without</p></div></div>
+
+<h2>Cost and value per month</h2><div class="card"><svg viewBox="0 0 1100 250" width="100%" role="img" aria-label="monthly cost and value"><line x1="50" x2="1100" y1="10" y2="10" stroke="var(--line)"/><text x="44" y="14" text-anchor="end">$112,678</text><line x1="50" x2="1100" y1="62" y2="62" stroke="var(--line)"/><text x="44" y="66" text-anchor="end">$84,508</text><line x1="50" x2="1100" y1="115" y2="115" stroke="var(--line)"/><text x="44" y="119" text-anchor="end">$56,339</text><line x1="50" x2="1100" y1="168" y2="168" stroke="var(--line)"/><text x="44" y="172" text-anchor="end">$28,169</text><line x1="50" x2="1100" y1="220" y2="220" stroke="var(--line)"/><text x="44" y="224" text-anchor="end">$0.00</text><rect x="80.8" y="220.0" width="58.9" height="0.0" rx="4" fill="var(--cost)"><title>2026-01 cost: $0.00</title></rect><rect x="143.2" y="220.0" width="58.9" height="0.0" rx="4" fill="var(--value)"><title>2026-01 value: $0.00</title></rect><text x="147" y="238" text-anchor="middle">2026-01</text><rect x="254.1" y="220.0" width="58.9" height="0.0" rx="4" fill="var(--cost)"><title>2026-02 cost: $0.00</title></rect><rect x="316.5" y="220.0" width="58.9" height="0.0" rx="4" fill="var(--value)"><title>2026-02 value: $0.00</title></rect><text x="320" y="238" text-anchor="middle">2026-02</text><rect x="427.5" y="187.9" width="58.9" height="32.1" rx="4" fill="var(--cost)"><title>2026-03 cost: $17,207</title></rect><rect x="489.9" y="89.9" width="58.9" height="130.1" rx="4" fill="var(--value)"><title>2026-03 value: $69,812</title></rect><text x="493" y="238" text-anchor="middle">2026-03</text><rect x="600.8" y="185.2" width="58.9" height="34.8" rx="4" fill="var(--cost)"><title>2026-04 cost: $18,678</title></rect><rect x="663.2" y="44.2" width="58.9" height="175.8" rx="4" fill="var(--value)"><title>2026-04 value: $94,309</title></rect><text x="667" y="238" text-anchor="middle">2026-04</text><rect x="774.1" y="183.4" width="58.9" height="36.6" rx="4" fill="var(--cost)"><title>2026-05 cost: $19,637</title></rect><rect x="836.5" y="32.3" width="58.9" height="187.7" rx="4" fill="var(--value)"><title>2026-05 value: $100,739</title></rect><text x="840" y="238" text-anchor="middle">2026-05</text><rect x="947.5" y="183.4" width="58.9" height="36.6" rx="4" fill="var(--cost)"><title>2026-06 cost: $19,664</title></rect><rect x="1009.9" y="29.1" width="58.9" height="190.9" rx="4" fill="var(--value)"><title>2026-06 value: $102,434</title></rect><text x="1013" y="238" text-anchor="middle">2026-06</text></svg><p class="note">■ purple: cost · ■ green: measured value. Rollout started in March; January–February are the baseline.</p></div>
+
+<h2>Three ways to count hours saved</h2>
+<table><tr><th>Department</th><th>Vendor claim<br>(15 min per AI use)</th><th>Before / after<br>(rollout teams only)</th><th>Difference-in-differences<br>(vs teams without the tool)</th></tr><tr><td>Legal</td><td>400</td><td>1,174</td>
+<td><b>679</b> <span class="note mono">[427–951]</span></td></tr><tr><td>Customer Support</td><td>9,089</td><td>3,351</td>
+<td><b>2,016</b> <span class="note mono">[1,819–2,217]</span></td></tr><tr><td>Claims</td><td>2,382</td><td>2,098</td>
+<td><b>1,113</b> <span class="note mono">[856–1,378]</span></td></tr><tr><td>Finance Operations</td><td>3,691</td><td>1,826</td>
+<td><b>771</b> <span class="note mono">[606–940]</span></td></tr><tr><td>Underwriting</td><td>1,272</td><td>911</td>
+<td><b>520</b> <span class="note mono">[272–780]</span></td></tr><tr><td>Engineering</td><td>1,004</td><td>468</td>
+<td><b>75</b> <span class="note mono">[-30–184]</span></td></tr></table>
+<p class="note">Only the last column subtracts what would have happened anyway (everyone got faster this half-year; Claims and Finance had seasonal peaks). It's the one this report uses.</p>
+
+<h2>Where the money goes</h2>
+<table><tr><th>Department</th><th>LLM tokens</th><th>Metered APIs</th><th>Shared infra</th><th>Licences</th><th>Platform</th><th>Total</th></tr><tr><td>Legal</td><td>$162</td><td>$0.00</td><td>$145</td><td>$1,718</td><td>$4,642</td><td><b>$6,666</b></td></tr><tr><td>Customer Support</td><td>$82.41</td><td>$0.00</td><td>$1,516</td><td>$4,166</td><td>$10,943</td><td><b>$16,707</b></td></tr><tr><td>Claims</td><td>$243</td><td>$85.76</td><td>$0.00</td><td>$3,374</td><td>$9,059</td><td><b>$12,763</b></td></tr><tr><td>Finance Operations</td><td>$0.00</td><td>$0.00</td><td>$6,525</td><td>$3,052</td><td>$8,202</td><td><b>$17,778</b></td></tr><tr><td>Underwriting</td><td>$179</td><td>$76.33</td><td>$0.00</td><td>$2,783</td><td>$7,494</td><td><b>$10,532</b></td></tr><tr><td>Engineering</td><td>$184</td><td>$0.00</td><td>$0.00</td><td>$2,789</td><td>$7,661</td><td><b>$10,634</b></td></tr>
+<tr><td>Unattributed</td><td colspan="5" class="note">calls with no user id (batch jobs, misconfigured clients)</td><td>$105</td></tr></table>
+
+<h2>Does it match the invoice?</h2>
+<table><tr><th>Provider · month</th><th>Invoice</th><th>Our computed cost</th><th>Variance</th><th>If priced at today's rates</th></tr><tr><td>provider-a · 2026-03</td><td>$112</td><td>$112</td>
+<td class="good">-0.09%</td>
+<td class="note">$104 (-7.7%)</td></tr><tr><td>provider-a · 2026-04</td><td>$221</td><td>$220</td>
+<td class="good">-0.15%</td>
+<td class="note">$204 (-7.6%)</td></tr><tr><td>provider-a · 2026-05</td><td>$255</td><td>$254</td>
+<td class="good">-0.26%</td>
+<td class="note">$245 (-3.7%)</td></tr><tr><td>provider-a · 2026-06</td><td>$275</td><td>$274</td>
+<td class="good">-0.32%</td>
+<td class="note">$274 (-0.3%)</td></tr><tr><td>provider-b · 2026-03</td><td>$0.03</td><td>$0.03</td>
+<td class="good">+0.00%</td>
+<td class="note">$0.03 (+0.0%)</td></tr><tr><td>provider-b · 2026-04</td><td>$0.06</td><td>$0.05</td>
+<td class="good">-16.67%</td>
+<td class="note">$0.05 (-16.7%)</td></tr><tr><td>provider-b · 2026-05</td><td>$0.08</td><td>$0.08</td>
+<td class="good">+0.00%</td>
+<td class="note">$0.08 (+0.0%)</td></tr><tr><td>provider-b · 2026-06</td><td>$0.09</td><td>$0.09</td>
+<td class="good">+0.00%</td>
+<td class="note">$0.09 (+0.0%)</td></tr></table>
+<p class="note">A small negative variance is telemetry we never received (retries that gave up, crashed clients). Pricing every call at today's rate instead of the rate on the day would be off by several percent before the May price change.</p>
+
+<h2>Data quality</h2>
+<div class="kpis">
+<div class="kpi"><span>LLM calls ingested</span><b>108,982</b></div>
+<div class="kpi"><span>Duplicates dropped</span><b>2,094</b><small>retried exports, same span id</small></div>
+<div class="kpi"><span>Calls without a user</span><b>1,310</b><small>1.2% of LLM spend</small></div>
+<div class="kpi"><span>Tasks from your systems</span><b>233,770</b><small>71,264 linked to AI calls</small></div>
+</div>
+
+<h2>Teams</h2>
+<table><tr><th>Team</th><th>People</th><th>AI-assisted tasks</th><th>LLM cost</th></tr><tr><td>Claims · Team B</td><td>5</td><td>1,498</td><td>$38.14</td></tr><tr><td>Claims · Team D</td><td>6</td><td>3,037</td><td>$79.38</td></tr><tr><td>Claims · Team E</td><td>6</td><td>3,332</td><td>$86.66</td></tr><tr><td>Claims · Team F</td><td>5</td><td>1,528</td><td>$39.09</td></tr><tr><td>Customer Support · Team A</td><td>7</td><td>6,956</td><td>$15.70</td></tr><tr><td>Customer Support · Team D</td><td>5</td><td>4,747</td><td>$10.74</td></tr><tr><td>Customer Support · Team E</td><td>7</td><td>11,071</td><td>$25.10</td></tr><tr><td>Other teams (&lt; 5 people) <span class="note">(merged)</span></td><td>10</td><td>13,573</td><td>$30.87</td></tr><tr><td>Engineering · Team A</td><td>6</td><td>1,546</td><td>$72.11</td></tr><tr><td>Engineering · Team C</td><td>7</td><td>1,775</td><td>$82.98</td></tr><tr><td>Other teams (&lt; 5 people) <span class="note">(merged)</span></td><td>4</td><td>638</td><td>$28.86</td></tr><tr><td>Finance Operations · Team A</td><td>8</td><td>6,491</td><td>$0.00</td></tr><tr><td>Finance Operations · Team F</td><td>5</td><td>4,326</td><td>$0.00</td></tr><tr><td>Other teams (&lt; 5 people) <span class="note">(merged)</span></td><td>7</td><td>3,734</td><td>$0.00</td></tr><tr><td>Other teams (&lt; 5 people) <span class="note">(merged)</span></td><td>11</td><td>1,599</td><td>$162</td></tr><tr><td>Underwriting · Team B</td><td>6</td><td>1,941</td><td>$69.33</td></tr><tr><td>Underwriting · Team C</td><td>5</td><td>1,697</td><td>$61.63</td></tr><tr><td>Underwriting · Team D</td><td>7</td><td>1,384</td><td>$48.52</td></tr></table>
+<p class="note">Teams with fewer than 5 people are merged so no small group can be singled out. Nothing in this report is per person.</p>
+
+<h2>Method</h2><div class="card note">
+<p><b>Cost</b> is computed from OpenTelemetry GenAI spans, priced at the rate in force on the day of each call, in exact integer pico-dollars, rounded once with the largest-remainder method so departments add up to the total. Shared infrastructure is split by usage, the platform fee by seat-days.</p>
+<p><b>Time saved</b> comes from task handle times in your own systems. For each department we fit team and week effects on all work done without the tool, predict how long the rollout teams' work would have taken, and compare with what it took (an intent-to-treat effect over all their tasks). The 95% interval comes from resampling whole teams.</p>
+<p><b>Value</b> = hours saved × the loaded hourly rate your finance team provided. Hours saved are capacity, not cash, until someone decides what to do with them.</p></div>
+</div></body></html>
