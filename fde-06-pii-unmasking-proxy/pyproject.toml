@@ -1,0 +1,31 @@
+[project]
+name = "pii-proxy"
+version = "0.1.0"
+description = "FDE Project 6: a proxy that swaps SSNs and card numbers for deterministic UUID tokens before inference and restores them after generation, with a tamper-evident audit log."
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "cryptography>=50.0.2",
+    "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.scripts]
+pii-proxy = "pii_proxy.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
