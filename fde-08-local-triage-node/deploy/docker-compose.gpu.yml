@@ -1,0 +1,69 @@
+# Production: the node + vLLM serving an AWQ 4-bit 8B model on ONE customer-owned NVIDIA GPU.
+#
+# Fully offline. Before going on site (or through the customer's transfer process):
+#   huggingface-cli download Qwen/Qwen3-8B-AWQ --local-dir ./models/Qwen3-8B-AWQ
+#   sha256sum -c models.sha256        # verify what you carry in
+# Then, on the GPU host:
+#   docker compose -f deploy/docker-compose.gpu.yml up -d
+#
+# Network: the model has NO route out (internal network). Only the node can reach it, and
+# only the node can reach the cloud endpoint, through the customer's egress proxy.
+
+services:
+  vllm:
+    image: vllm/vllm-openai:v0.11.0
+    command:
+      - --model=/models/Qwen3-8B-AWQ
+      - --served-model-name=Qwen/Qwen3-8B-AWQ
+      - --quantization=awq_marlin          # fast 4-bit kernels on Ampere/Ada/Hopper
+      - --max-model-len=4096               # triage prompts are short; less context = more KV room
+      - --gpu-memory-utilization=0.90
+      - --max-num-seqs=32                  # tickets batched together on the GPU
+      - --enable-prefix-caching            # the system prompt is computed once and shared
+      - --kv-cache-dtype=fp8               # halves KV memory; check quality with scripts/eval.py
+    environment:
+      HF_HUB_OFFLINE: "1"                  # never try to reach huggingface.co
+      VLLM_NO_USAGE_STATS: "1"             # no telemetry
+      DO_NOT_TRACK: "1"
+    volumes:
+      - ../models:/models:ro
+    networks: [model-net]
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 15s
+      start_period: 180s
+
+  node:
+    build: ..
+    environment:
+      BACKEND: vllm
+      MODEL: Qwen/Qwen3-8B-AWQ
+      MODEL_URL: http://vllm:8000/v1
+      GPU_SLOTS: "32"
+      CLOUD_URL: ${CLOUD_URL:-https://cloud-llm.example.internal/v1}
+      CLOUD_MODEL: ${CLOUD_MODEL:-cloud-model}
+      CLOUD_API_KEY: ${CLOUD_API_KEY:-}
+      NODE_TOKEN: ${NODE_TOKEN:?set NODE_TOKEN}
+      DATA_DIR: /data
+    volumes:
+      - node-data:/data
+    ports: ["8097:8097"]
+    networks: [model-net, egress]
+    depends_on:
+      vllm: { condition: service_healthy }
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+networks:
+  model-net:
+    internal: true          # no internet for the model container, ever
+  egress: {}                # in production: only to the customer's egress proxy
+
+volumes:
+  node-data: {}

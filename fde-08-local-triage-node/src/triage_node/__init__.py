@@ -1,0 +1,1 @@
+"""Local quantized triage node."""
