@@ -11,8 +11,9 @@ each one is self-contained, with its own README, setup and tests.
 | 03 | [Unstructured Legacy Ingestor](fde-03-legacy-ingestor) | You can fuel AI with the messy reality of enterprise data | Python, Tesseract, COBOL/EBCDIC, Qdrant |
 | 04 | [Row-Level Secure RAG Engine](fde-04-row-level-secure-rag) | You prevent internal data leaks at the retrieval layer | Python, PostgreSQL RLS, pgvector |
 | 05 | [Raw MCP-to-ERP Bridge](fde-05-mcp-erp-bridge) | You give AI standardized hands on the customer's systems of record | TypeScript, MCP, JSON-RPC, SOAP |
+| 06 | [Deterministic PII Unmasking Proxy](fde-06-pii-unmasking-proxy) | You satisfy strict compliance teams without breaking the model's reasoning | Python, AES-GCM, HMAC tokens, streaming |
 
-Projects 06–12 are on the way.
+Projects 07–12 are on the way.
 
 ```bash
 git clone https://github.com/VITCS/fde-projects.git
