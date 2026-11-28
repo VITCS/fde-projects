@@ -1,0 +1,31 @@
+[project]
+name = "approval-gate"
+version = "0.1.0"
+description = "FDE Project 7: a durable Temporal workflow that pauses a high-stakes agent action (a $50k purchase order) until a human approves it in Slack, surviving crashes."
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "temporalio>=1.37.0",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.scripts]
+approval-gate = "approval_gate.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"

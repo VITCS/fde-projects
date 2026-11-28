@@ -1,0 +1,15 @@
+{
+  "version": "procurement-policy-2026-11",
+  "auto_approve_below_cents": 500000,
+  "two_approvals_from_cents": 2500000,
+  "remind_after_s": 14400,
+  "escalate_to": ["U0CFO0001"],
+  "expire_after_s": 172800,
+  "approvers": [
+    {"slack_user_id": "U0MGR0001", "name": "Maya Chen",     "role": "manager",  "limit_cents": 1000000},
+    {"slack_user_id": "U0FIN0001", "name": "Omar Haddad",   "role": "finance",  "limit_cents": 10000000},
+    {"slack_user_id": "U0DIR0001", "name": "Grace Okafor",  "role": "director", "limit_cents": 10000000},
+    {"slack_user_id": "U0CFO0001", "name": "Lena Fischer",  "role": "cfo",      "limit_cents": 100000000},
+    {"slack_user_id": "U0OPS0001", "name": "Sam Rivera",    "role": "director", "limit_cents": 10000000}
+  ]
+}

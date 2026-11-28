@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+# Temporal dev-server state and crash-test logs
+data/
