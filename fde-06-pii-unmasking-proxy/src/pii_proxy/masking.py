@@ -24,8 +24,10 @@ from .detect import find_pii
 from .vault import Secret, Vault
 
 UUID = r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
-# Bracketed form with optional tag (tolerates single brackets and stray spaces), or a bare UUID.
-TOKEN_RE = re.compile(r"\[{1,2}\s*(?:[A-Za-z][A-Za-z_]*\s*:\s*)?(" + UUID + r")\s*\]{1,2}|(" + UUID + r")")
+# Bracketed form with optional tag (tolerates single brackets and stray spaces), or an
+# unbracketed UUID with or without its tag ("SSN:6f1d…": real models drop the brackets).
+TOKEN_RE = re.compile(r"\[{1,2}\s*(?:[A-Za-z][A-Za-z_]*\s*:\s*)?(" + UUID + r")\s*\]{1,2}"
+                      r"|(?:\b(?:SSN|CARD(?:_[A-Z]+)?)\s*:\s*)?(" + UUID + r")")
 
 # Keys whose string values are protocol structure, never user content: leave them alone.
 STRUCTURAL = {"model", "role", "type", "id", "tool_call_id", "tool_use_id", "name", "stop", "stop_reason",
@@ -167,7 +169,11 @@ class StreamRestorer:
         run = re.search(r"[0-9a-fA-F-]+$", b)
         if run and len(run.group(0)) <= 36:
             cut = run.start()            # a bare UUID might be in progress
-        num = re.search(r"\d[\d -]{0,22}$", b)
+        tag = re.search(r"\b[A-Z][A-Z_]{0,15}\s*:?\s*[0-9a-fA-F-]{0,36}$", b)
+        if tag:
+            cut = min(cut, tag.start())  # "SSN:" + a UUID in progress: keep the tag with its UUID
+        # Same boundary as the detector: digits glued to letters (the end of a UUID) are not a raw number.
+        num = re.search(r"(?<![0-9A-Za-z-])\d[\d -]{0,22}$", b)
         if num:
             cut = min(cut, num.start())  # a raw card/SSN might be in progress: the guard must see it whole
         return cut

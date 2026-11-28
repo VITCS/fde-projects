@@ -19,7 +19,7 @@ generation (per caller role, even mid-stream), with a **tamper-evident audit log
 
 ```bash
 make setup     # Python 3.12 + deps (needs uv)
-make test      # 46 tests, ~3 s, no model needed
+make test      # 47 tests, ~3 s, no model needed
 make demo      # masking, three roles, invented PII, audit log
 make bench     # detection quality, speed, streaming, audit
 make eval      # reasoning: raw vs [REDACTED] vs tokens with a real model (ollama + qwen3:4b)

@@ -131,7 +131,7 @@ def test_policies_full_last4_token(vault):
 def test_restore_tolerates_what_models_do_to_tokens(vault):
     masked = mask_text("123-45-6789", ctx(vault))
     uid = masked.split(":")[1].rstrip("]")
-    for variant in [uid, uid.upper(), f"[SSN:{uid}]", f"[[ SSN : {uid} ]]", f"[[{uid}]]"]:
+    for variant in [uid, uid.upper(), f"[SSN:{uid}]", f"[[ SSN : {uid} ]]", f"[[{uid}]]", f"SSN:{uid}", f"SSN: {uid}"]:
         assert restore_text(f"value {variant}.", ctx(vault)) == "value 123-45-6789."
 
 
@@ -189,6 +189,23 @@ def test_streaming_restore_equals_batch_restore_for_every_chunking(vault):
             i += n
         r = StreamRestorer(ctx(vault, {"SSN": "last4", "CARD": "full"}))
         assert "".join(r.feed(p) for p in pieces) + r.flush() == expected
+
+
+def test_streaming_unbracketed_tokens_keep_no_stray_tag():
+    """A real model (qwen3:4b) answered with "SSN:<uuid>" (no brackets) in a stream.
+    200 random keys, so UUIDs that start or end with digits are covered too."""
+    for seed in range(200):
+        v = Vault(":memory:", os.urandom(32))
+        c = ctx(v)
+        uid = mask_text("123-45-6789", c).split(":")[1].rstrip("]")
+        text = f"Customer SSN:{uid} confirmed."
+        rng = random.Random(seed)
+        r, out, i = StreamRestorer(ctx(v)), [], 0
+        while i < len(text):
+            n = rng.randint(1, 6)
+            out.append(r.feed(text[i:i + n]))
+            i += n
+        assert "".join(out) + r.flush() == "Customer 123-45-6789 confirmed.", uid
 
 
 def test_streaming_guard_catches_raw_pii_split_across_chunks(vault):
