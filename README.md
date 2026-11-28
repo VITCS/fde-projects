@@ -14,6 +14,7 @@ each one is self-contained, with its own README, setup and tests.
 | 06 | [Deterministic PII Unmasking Proxy](fde-06-pii-unmasking-proxy) | You satisfy strict compliance teams without breaking the model's reasoning | Python, AES-GCM, HMAC tokens, streaming |
 | 07 | [Async Temporal Approval Gate](fde-07-approval-gate) | You build legally accountable, crash-resilient autonomous systems | Python, Temporal, Slack, FastAPI |
 | 08 | [Local Quantized Triage Node](fde-08-local-triage-node) | You know how to bring the model to the data when the data is too hot to move | Python, Ollama, vLLM, AWQ |
+| 09 | [Department-Level FinOps & ROI Dashboard](fde-09-finops-roi-dashboard) | You prevent enterprise churn by quantifying ROI in the customer's own metrics | Python, OpenTelemetry, SQLite, statistics |
 
 Projects 07–12 are on the way.
 
