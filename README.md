@@ -15,6 +15,7 @@ each one is self-contained, with its own README, setup and tests.
 | 07 | [Async Temporal Approval Gate](fde-07-approval-gate) | You build legally accountable, crash-resilient autonomous systems | Python, Temporal, Slack, FastAPI |
 | 08 | [Local Quantized Triage Node](fde-08-local-triage-node) | You know how to bring the model to the data when the data is too hot to move | Python, Ollama, vLLM, AWQ |
 | 09 | [Department-Level FinOps & ROI Dashboard](fde-09-finops-roi-dashboard) | You prevent enterprise churn by quantifying ROI in the customer's own metrics | Python, OpenTelemetry, SQLite, statistics |
+| 10 | [Historical Shadow Replay Harness](fde-10-shadow-replay-harness) | You prove the AI works on their data, not just generic public benchmarks | Python, Ollama, evaluation, statistics |
 
 Projects 07–12 are on the way.
 
